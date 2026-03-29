@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Inbox | Yogesh Dwivedi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { background-color: #fbfbfd; padding: 2rem; }
+        .inbox-container { max-width: 1000px; margin: 0 auto; background: #ffffff; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
+        .message-card { background: #f9f9fb; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid #eee; transition: transform 0.2s; }
+        .message-card:hover { transform: scale(1.01); border-color: var(--primary); }
+        .meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: #86868b; margin-bottom: 0.5rem; }
+        .sender { font-weight: 700; color: #1d1d1f; font-size: 1.1rem; }
+        .email { color: var(--primary); font-weight: 500; }
+        .body { margin-top: 1rem; color: #424245; white-space: pre-wrap; line-height: 1.4; }
+        .no-messages { text-align: center; padding: 4rem; color: #86868b; }
+    </style>
+</head>
+<body>
+    <div class="inbox-container">
+        <div class="header">
+            <h1>Message <span>Inbox</span></h1>
+            <a href="/" class="btn secondary" style="margin: 0;">Back to Site</a>
+        </div>
+        
+        <div id="messages-list">
+            <div class="no-messages">Loading your database...</div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        async function loadMessages() {
+            const list = document.getElementById('messages-list');
+            try {
+                const response = await fetch('/api/messages');
+                const messages = await response.json();
+                
+                if (messages.length === 0) {
+                    list.innerHTML = '<div class="no-messages">No messages yet. Your database is ready for new responses!</div>';
+                    return;
+                }
+
+                list.innerHTML = messages.reverse().map(msg => `
+                    <div class="message-card">
+                        <div class="meta">
+                            <span><strong class="sender">${msg.name}</strong> &lt;${msg.email}&gt;</span>
+                            <span>${new Date(msg.timestamp).toLocaleString()}</span>
+                        </div>
+                        <div class="body">${msg.message}</div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                list.innerHTML = '<div class="no-messages">Error connecting to database.</div>';
+            }
+        }
+        loadMessages();
+    </script>
+</body>
+</html>
