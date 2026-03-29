@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +11,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
     <div id="canvas-container">
         <canvas id="three-canvas"></canvas>
@@ -32,7 +34,8 @@
         <section id="hero" class="v-section">
             <div class="content hero-content">
                 <h1>Crafting <span>Digital</span><br>Solutions.</h1>
-                <p class="subtitle">Frontend Developer & Data Analyst. Founder of Balkrish Dairy. I build high-performance interfaces and data-driven insights.</p>
+                <p class="subtitle">Frontend Developer & Data Analyst. Founder of Balkrish Dairy. I build
+                    high-performance interfaces and data-driven insights.</p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn primary">View Case Studies</a>
                     <a href="#contact" class="btn secondary">Get In Touch</a>
@@ -54,7 +57,9 @@
                             <span class="badge">React</span>
                             <span class="badge">Three.js</span>
                         </div>
-                        <div class="skill-bar-container"><div class="skill-bar" style="width: 90%;"></div></div>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar" style="width: 90%;"></div>
+                        </div>
                     </div>
                     <div class="expertise-card">
                         <i data-lucide="database" style="color:var(--primary); margin-bottom:1rem;"></i>
@@ -65,7 +70,9 @@
                             <span class="badge">FastAPI</span>
                             <span class="badge">SQL/NoSQL</span>
                         </div>
-                        <div class="skill-bar-container"><div class="skill-bar" style="width: 85%;"></div></div>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar" style="width: 85%;"></div>
+                        </div>
                     </div>
                     <div class="expertise-card">
                         <i data-lucide="bar-chart-big" style="color:var(--primary); margin-bottom:1rem;"></i>
@@ -76,7 +83,9 @@
                             <span class="badge">Pandas</span>
                             <span class="badge">Excel</span>
                         </div>
-                        <div class="skill-bar-container"><div class="skill-bar" style="width: 80%;"></div></div>
+                        <div class="skill-bar-container">
+                            <div class="skill-bar" style="width: 80%;"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -86,120 +95,487 @@
         <section id="projects" class="v-section">
             <div class="content">
                 <h2>FEATURED WORK</h2>
-                
+
+                <!-- Project 1: Balkrish A2 Milk -->
                 <div class="project-card">
                     <div class="project-info">
                         <h3>Balkrish A2 Milk</h3>
                         <p class="subtitle">Business Founder & Full-Stack Developer</p>
-                        <p>Developed the full digital infrastructure and branding strategy for a high-end dairy venture. Implemented health-focused messaging and optimized distribution logistics through a custom web portal.</p>
+                        <p>Built the complete digital brand and web presence for a premium dairy business from scratch —
+                            website, ordering system, delivery tracking, and customer management.</p>
+                        <ul class="what-i-built">
+                            <li>🌐 Full brand website with online ordering</li>
+                            <li>📦 Real-time delivery tracking system</li>
+                            <li>📊 Customer analytics dashboard</li>
+                            <li>📱 Mobile-friendly responsive design</li>
+                        </ul>
                         <div class="stats-grid">
                             <div class="stat"><span class="highlight">100%</span><br>Digital Growth</div>
                             <div class="stat"><span class="highlight">2x</span><br>Logistics Speed</div>
                         </div>
+                        <div class="project-tech-badges">
+                            <span class="tech-pill">HTML/CSS</span>
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">Python</span>
+                        </div>
                     </div>
-                    <div class="project-visual" style="box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);">
-                        <i data-lucide="smartphone" style="position: absolute; color: var(--primary); opacity: 0.2; transform: scale(5); filter: drop-shadow(0 0 10px var(--primary));"></i>
+                    <div class="project-visual mockup-dairy">
+                        <div class="float-badge live">● LIVE</div>
+                        <div class="mockup-browser">
+                            <div class="mockup-browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url"><span class="lock-icon">🔒</span> balkrishmilk.com</div>
+                            </div>
+                            <div class="mockup-screen dairy-screen">
+                                <div class="dairy-nav">
+                                    <span class="dairy-nav-logo">🥛 BALKRISH</span>
+                                    <span class="dairy-nav-menu">Home &nbsp; Products &nbsp; About &nbsp; Order</span>
+                                </div>
+                                <div class="dairy-hero">
+                                    <div class="dairy-bottle"></div>
+                                    <div class="dairy-text">
+                                        <div class="dairy-brand">BALKRISH</div>
+                                        <div class="dairy-tagline">Pure A2 Milk — Farm to Doorstep</div>
+                                        <div class="dairy-rating">⭐⭐⭐⭐⭐ <span>4.9/5 (120+ reviews)</span></div>
+                                        <div class="dairy-btn">🛒 Order Now</div>
+                                    </div>
+                                </div>
+                                <div class="dairy-features">
+                                    <div class="dairy-feat"><span>🥛</span> 100% Pure</div>
+                                    <div class="dairy-feat highlight-feat"><span>🌿</span> Organic</div>
+                                    <div class="dairy-feat"><span>🚚</span> Same-Day</div>
+                                    <div class="dairy-feat"><span>🐄</span> A2 Breed</div>
+                                </div>
+                                <div class="dairy-testimonial">
+                                    <div class="testimonial-avatar">Y</div>
+                                    <div class="testimonial-text">"Best milk quality in Singrauli! Delivery is always on
+                                        time." — <strong>Verified Customer</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Phone preview overlay -->
+                        <div class="phone-preview">
+                            <div class="phone-frame">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-header">BALKRISH</div>
+                                    <div class="phone-content">
+                                        <div class="phone-product"></div>
+                                        <div class="phone-btn">Order</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Project 2: Dainik Bhaskar -->
                 <div class="project-card">
-                    <div class="project-visual" style="background: linear-gradient(135deg, rgba(184, 41, 234, 0.1), rgba(0, 113, 227, 0.1)); box-shadow: 0 0 30px rgba(184, 41, 234, 0.2);">
-                        <i data-lucide="line-chart" style="position: absolute; color: var(--accent); opacity: 0.2; transform: scale(5); filter: drop-shadow(0 0 10px var(--accent));"></i>
+                    <div class="project-visual mockup-analytics">
+                        <div class="float-badge deployed">✦ DEPLOYED</div>
+                        <div class="mockup-browser">
+                            <div class="mockup-browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url"><span class="lock-icon">🔒</span> analytics.dainikbhaskar.com
+                                </div>
+                            </div>
+                            <div class="mockup-screen analytics-screen">
+                                <div class="analytics-top-bar">
+                                    <div class="analytics-header">📊 Analytics Dashboard</div>
+                                    <div class="analytics-user">
+                                        <span class="notif-bell">🔔</span>
+                                        <span class="user-avatar">YD</span>
+                                    </div>
+                                </div>
+                                <div class="analytics-kpis">
+                                    <div class="kpi-card">
+                                        <div class="kpi-icon">📁</div>
+                                        <div class="kpi-val">80+</div>
+                                        <div class="kpi-label">Projects</div>
+                                        <div class="kpi-trend up">↑ 23%</div>
+                                    </div>
+                                    <div class="kpi-card accent">
+                                        <div class="kpi-icon">⏱️</div>
+                                        <div class="kpi-val">15h</div>
+                                        <div class="kpi-label">Saved/wk</div>
+                                        <div class="kpi-trend up">↑ 40%</div>
+                                    </div>
+                                    <div class="kpi-card">
+                                        <div class="kpi-icon">👁️</div>
+                                        <div class="kpi-val">2.4M</div>
+                                        <div class="kpi-label">Readers</div>
+                                        <div class="kpi-trend up">↑ 18%</div>
+                                    </div>
+                                </div>
+                                <div class="analytics-charts">
+                                    <div class="chart-bar-group">
+                                        <div class="chart-label">Engagement by Section</div>
+                                        <div class="chart-bars-row">
+                                            <div class="chart-bar" style="height:60%"><span>Mon</span></div>
+                                            <div class="chart-bar" style="height:85%"><span>Tue</span></div>
+                                            <div class="chart-bar" style="height:45%"><span>Wed</span></div>
+                                            <div class="chart-bar" style="height:95%"><span>Thu</span></div>
+                                            <div class="chart-bar" style="height:70%"><span>Fri</span></div>
+                                            <div class="chart-bar" style="height:55%"><span>Sat</span></div>
+                                            <div class="chart-bar" style="height:80%"><span>Sun</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-line">
+                                        <div class="chart-label">Readership Trend</div>
+                                        <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                                            <polyline points="0,50 30,35 60,40 90,20 120,25 150,10 200,15" fill="none"
+                                                stroke="var(--accent)" stroke-width="2" />
+                                            <polyline points="0,50 30,35 60,40 90,20 120,25 150,10 200,15"
+                                                fill="url(#lineGrad)" stroke="none" opacity="0.3" />
+                                            <defs>
+                                                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="var(--accent)" />
+                                                    <stop offset="100%" stop-color="transparent" />
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="analytics-bottom">
+                                    <div class="analytics-table-row"><span>🏆 Top Article</span><span
+                                            class="table-val">1.2M views</span></div>
+                                    <div class="analytics-table-row"><span>📈 Avg. CTR</span><span
+                                            class="table-val">4.8%</span></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Dainik Bhaskar</h3>
                         <p class="subtitle">Editorial Data Analyst Intern</p>
-                        <p>Engineered data-driven engagement strategies for numerous digital news projects. Automated reporting workflows using Python scripts, greatly increasing team efficiency.</p>
+                        <p>Created automated dashboards that helped editorial teams understand which news stories
+                            perform best, saving hours of manual report work every week.</p>
+                        <ul class="what-i-built">
+                            <li>📊 Interactive analytics dashboard</li>
+                            <li>🤖 Automated daily/weekly reporting</li>
+                            <li>📰 Article performance tracking tools</li>
+                            <li>⚡ Python scripts replacing manual Excel work</li>
+                        </ul>
                         <div class="stats-grid">
                             <div class="stat"><span class="highlight">80+</span><br>Projects Analyzed</div>
                             <div class="stat"><span class="highlight">15hrs</span><br>Saved Weekly</div>
                         </div>
+                        <div class="project-tech-badges">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Power BI</span>
+                            <span class="tech-pill">Pandas</span>
+                            <span class="tech-pill">SQL</span>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Project 3: Premium Shopify Storefront -->
                 <div class="project-card">
                     <div class="project-info">
                         <h3>Premium Shopify Storefront</h3>
                         <p class="subtitle">E-Commerce Developer</p>
-                        <p>Designed and developed a professional, market-ready Shopify store. Focused on modern responsive design, optimal user experience, and technical proficiency in liquid templating.</p>
+                        <p>Designed and built a complete online store from scratch — product pages, shopping cart,
+                            checkout flow, and responsive layouts that look perfect on phone and desktop.</p>
+                        <ul class="what-i-built">
+                            <li>🛍️ Complete product catalog & shopping cart</li>
+                            <li>💳 Secure checkout flow integration</li>
+                            <li>📱 Pixel-perfect mobile responsiveness</li>
+                            <li>⚡ Lightning-fast page load speeds</li>
+                        </ul>
                         <div class="stats-grid">
                             <div class="stat"><span class="highlight">48hr</span><br>Rapid Delivery</div>
                             <div class="stat"><span class="highlight">A+</span><br>Performance</div>
                         </div>
+                        <div class="project-tech-badges">
+                            <span class="tech-pill">Shopify</span>
+                            <span class="tech-pill">Liquid</span>
+                            <span class="tech-pill">CSS</span>
+                            <span class="tech-pill">JavaScript</span>
+                        </div>
                     </div>
-                    <div class="project-visual" style="box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);">
-                        <i data-lucide="shopping-bag" style="position: absolute; color: var(--primary); opacity: 0.2; transform: scale(5); filter: drop-shadow(0 0 10px var(--primary));"></i>
+                    <div class="project-visual mockup-shopify">
+                        <div class="float-badge live">● LIVE</div>
+                        <div class="mockup-browser">
+                            <div class="mockup-browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url"><span class="lock-icon">🔒</span> premium-store.myshopify.com
+                                </div>
+                            </div>
+                            <div class="mockup-screen shopify-screen">
+                                <div class="shopify-nav">
+                                    <span class="shopify-logo">✦ LUXE STORE</span>
+                                    <span class="shopify-nav-links">Home &nbsp; Shop &nbsp; Collections &nbsp;
+                                        About</span>
+                                    <span class="shopify-cart">🛒 <span class="cart-count">3</span></span>
+                                </div>
+                                <div class="shopify-hero-banner">
+                                    <div class="banner-subtitle">NEW ARRIVALS</div>
+                                    SUMMER COLLECTION '26
+                                    <div class="banner-cta">Shop Now →</div>
+                                </div>
+                                <div class="shopify-products">
+                                    <div class="shopify-product">
+                                        <div class="shopify-img">
+                                            <div class="product-sale-tag">NEW</div>
+                                        </div>
+                                        <div class="shopify-name">Premium Tee</div>
+                                        <div class="shopify-price">$49.99</div>
+                                        <div class="product-stars">⭐⭐⭐⭐⭐</div>
+                                    </div>
+                                    <div class="shopify-product">
+                                        <div class="shopify-img accent-bg">
+                                            <div class="product-sale-tag sale">-30%</div>
+                                        </div>
+                                        <div class="shopify-name">Classic Hoodie</div>
+                                        <div class="shopify-price">$89.99 <span class="orig-price">$129</span></div>
+                                        <div class="product-stars">⭐⭐⭐⭐</div>
+                                    </div>
+                                    <div class="shopify-product">
+                                        <div class="shopify-img"></div>
+                                        <div class="shopify-name">Slim Pants</div>
+                                        <div class="shopify-price">$64.99</div>
+                                        <div class="product-stars">⭐⭐⭐⭐⭐</div>
+                                    </div>
+                                </div>
+                                <div class="shopify-footer-bar">
+                                    <span>Free shipping on orders $75+</span>
+                                    <span>🔒 Secure Checkout</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Phone preview overlay -->
+                        <div class="phone-preview">
+                            <div class="phone-frame">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-header">LUXE</div>
+                                    <div class="phone-content">
+                                        <div class="phone-product"></div>
+                                        <div class="phone-product accent-phone"></div>
+                                        <div class="phone-btn">Buy</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Project 4: Interactive Web Sudoku -->
                 <div class="project-card">
-                    <div class="project-visual" style="background: linear-gradient(135deg, rgba(184, 41, 234, 0.1), rgba(0, 113, 227, 0.1)); box-shadow: 0 0 30px rgba(184, 41, 234, 0.2);">
-                        <i data-lucide="gamepad-2" style="position: absolute; color: var(--accent); opacity: 0.2; transform: scale(5); filter: drop-shadow(0 0 10px var(--accent));"></i>
+                    <div class="project-visual mockup-sudoku">
+                        <div class="float-badge play">▶ PLAYABLE</div>
+                        <div class="mockup-browser">
+                            <div class="mockup-browser-bar">
+                                <div class="browser-dots"><span></span><span></span><span></span></div>
+                                <div class="browser-url"><span class="lock-icon">🔒</span> sudoku-game.vercel.app</div>
+                            </div>
+                            <div class="mockup-screen sudoku-screen">
+                                <div class="sudoku-top">
+                                    <div class="sudoku-title">🧩 SUDOKU</div>
+                                    <div class="sudoku-score">
+                                        <span class="score-item">⏱ 04:32</span>
+                                        <span class="score-item">🏆 Score: 850</span>
+                                    </div>
+                                </div>
+                                <div class="sudoku-difficulty"><span
+                                        class="diff-active">Easy</span><span>Medium</span><span>Hard</span></div>
+                                <div class="sudoku-board">
+                                    <div class="sudoku-cell">5</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell">4</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell highlight-cell">9</div>
+                                    <div class="sudoku-cell">1</div>
+                                    <div class="sudoku-cell">8</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell">2</div>
+                                    <div class="sudoku-cell">3</div>
+                                    <div class="sudoku-cell">7</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell">6</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell user-cell">5</div>
+                                    <div class="sudoku-cell">4</div>
+                                    <div class="sudoku-cell">8</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell">1</div>
+                                    <div class="sudoku-cell">7</div>
+                                    <div class="sudoku-cell">6</div>
+                                    <div class="sudoku-cell user-cell">2</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell">9</div>
+                                    <div class="sudoku-cell dim"></div>
+                                    <div class="sudoku-cell">3</div>
+                                </div>
+                                <div class="sudoku-numpad">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                                </div>
+                                <div class="sudoku-controls">
+                                    <span>↺ Undo</span>
+                                    <span>💡 Hint</span>
+                                    <span class="check-btn">✓ Check</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="project-info">
                         <h3>Interactive Web Sudoku</h3>
                         <p class="subtitle">Vanilla JS Game Developer</p>
-                        <p>Built a fully functional web-based Sudoku game. Implemented complex logic routines for board generation, difficulty scaling, and instant error validation with a highly polished UI.</p>
+                        <p>Built a complete puzzle game you can play in any web browser — with automatic puzzle
+                            generation, mistake checking, hints, timer, and three difficulty levels.</p>
+                        <ul class="what-i-built">
+                            <li>🧩 Auto-generated unique puzzles</li>
+                            <li>✅ Real-time mistake detection</li>
+                            <li>💡 Smart hint system</li>
+                            <li>⏱️ Timer & scoring system</li>
+                        </ul>
                         <div class="stats-grid">
                             <div class="stat"><span class="highlight">3</span><br>Difficulties</div>
                             <div class="stat"><span class="highlight">0ms</span><br>Input Lag</div>
+                        </div>
+                        <div class="project-tech-badges">
+                            <span class="tech-pill">JavaScript</span>
+                            <span class="tech-pill">HTML5</span>
+                            <span class="tech-pill">CSS3</span>
                         </div>
                     </div>
                 </div>
 
                 <div id="github" style="text-align:center; margin-top: 5rem; margin-bottom: 3rem;">
-                    <i data-lucide="github" style="width: 48px; height: 48px; margin-bottom: 1rem; color: var(--primary); filter: drop-shadow(0 0 10px var(--primary-glow));"></i>
+                    <i data-lucide="github"
+                        style="width: 48px; height: 48px; margin-bottom: 1rem; color: var(--primary); filter: drop-shadow(0 0 10px var(--primary-glow));"></i>
                     <h2>MORE OPEN SOURCE WORK</h2>
-                    <p class="subtitle" style="margin: 0 auto; max-width: 600px;">A collection of my recent pushes ranging from full-stack applications to Python automation scripts.</p>
+                    <p class="subtitle" style="margin: 0 auto; max-width: 600px;">A collection of my recent pushes
+                        ranging from full-stack applications to Python automation scripts.</p>
                 </div>
-                
-                <div class="expertise-grid">
-                    <a href="https://github.com/rishdwi/Instagram-clones-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="instagram" style="color:var(--primary); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Instagram Clone</h3>
-                        <p style="color:var(--text-dim);">A responsive frontend clone of the Instagram web interface built with modern web technologies.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/React-notes-app-main-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="sticky-note" style="color:var(--accent); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">React Notes App</h3>
-                        <p style="color:var(--text-dim);">A web-based markdown note taking app utilizing component-based architecture in React.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/BUILLD-CHATBOT.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="bot" style="color:var(--primary); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">AI Chatbot System</h3>
-                        <p style="color:var(--text-dim);">A conversational AI bot interface designed for dynamic automated user responses.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/REACT-REDUX-BLOG-MASTER-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="newspaper" style="color:var(--accent); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Redux Blog Engine</h3>
-                        <p style="color:var(--text-dim);">A complete blogging platform utilizing React with Redux centralized state management.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/portfolio-website-builder-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="hammer" style="color:var(--primary); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Portfolio Builder</h3>
-                        <p style="color:var(--text-dim);">A dynamic website builder tool to instantly generate developer portfolios.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/Web-scrapper-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="spider" style="color:var(--accent); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Python Web Scraper</h3>
-                        <p style="color:var(--text-dim);">An automated data extraction tool for scraping and analyzing large scale website data.</p>
-                    </a>
+
+                <div class="expertise-grid flip-grid-3d">
+                    <!-- 1 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="camera" style="color:var(--primary); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Instagram Clone</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>Responsive frontend clone of the Instagram web interface built with modern web technologies.</p>
+                                <a href="https://github.com/rishdwi/Instagram-clones-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
                     
-                    <a href="https://github.com/rishdwi/Password-Generator-using-Java.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="key" style="color:var(--primary); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Java Password Generator</h3>
-                        <p style="color:var(--text-dim);">A secure password generator application built in Java, featuring customizable complexity settings.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/Fake-news-detector-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="shield-alert" style="color:var(--accent); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Fake News Detector</h3>
-                        <p style="color:var(--text-dim);">A machine learning model engineered to analyze and classify the validity of news articles.</p>
-                    </a>
-                    <a href="https://github.com/rishdwi/groot-master-.git" target="_blank" class="expertise-card" style="text-decoration:none; display: block; transition: all 0.3s;">
-                        <i data-lucide="cpu" style="color:var(--primary); margin-bottom:1rem;"></i>
-                        <h3 style="color:#fff;">Groot System Interface</h3>
-                        <p style="color:var(--text-dim);">An interactive, automated system controller mimicking the persona of a sci-fi character.</p>
-                    </a>
+                    <!-- 2 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="file-text" style="color:var(--accent); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">React Notes App</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>A web-based markdown note taking app utilizing component-based architecture in React.</p>
+                                <a href="https://github.com/rishdwi/React-notes-app-main-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="message-square" style="color:var(--primary); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">AI Chatbot System</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>A conversational AI bot interface designed for dynamic automated user responses.</p>
+                                <a href="https://github.com/rishdwi/BUILLD-CHATBOT.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="book-open" style="color:var(--accent); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Redux Blog Engine</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>A complete blogging platform utilizing React with Redux centralized state management.</p>
+                                <a href="https://github.com/rishdwi/REACT-REDUX-BLOG-MASTER-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="layout" style="color:var(--primary); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Portfolio Builder</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>A dynamic website builder tool to instantly generate developer portfolios.</p>
+                                <a href="https://github.com/rishdwi/portfolio-website-builder-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="search" style="color:var(--accent); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Python Web Scraper</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>An automated data extraction tool for scraping and analyzing large scale website data.</p>
+                                <a href="https://github.com/rishdwi/Web-scrapper-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="key" style="color:var(--primary); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Java Password Gen</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>A secure password generator application built in Java, featuring customizable complexity settings.</p>
+                                <a href="https://github.com/rishdwi/Password-Generator-using-Java.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="shield" style="color:var(--accent); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Fake News Detector</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>A machine learning model engineered to analyze and classify the validity of news articles.</p>
+                                <a href="https://github.com/rishdwi/Fake-news-detector-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9 -->
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i data-lucide="cpu" style="color:var(--primary); margin-bottom:1rem; width:40px; height:40px;"></i>
+                                <h3 style="color:#fff;">Groot System Interface</h3>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>An interactive, automated system controller mimicking the persona of a sci-fi character.</p>
+                                <a href="https://github.com/rishdwi/groot-master-.git" target="_blank" class="cyber-btn">View on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -233,7 +609,8 @@
         <section id="contact" class="v-section">
             <div class="content">
                 <h2>GET IN TOUCH</h2>
-                <p class="subtitle">Ready to collaborate on a high-performance project? Send an inquiry directly to my portfolio database.</p>
+                <p class="subtitle">Ready to collaborate on a high-performance project? Send an inquiry directly to my
+                    portfolio database.</p>
                 <form id="contact-form">
                     <input type="text" id="name" placeholder="Full Name" required>
                     <input type="email" id="email" placeholder="Email Address" required>
@@ -247,10 +624,13 @@
     <footer>
         <div class="social-links">
             <a href="https://github.com/risdwi" target="_blank"><i data-lucide="github"></i></a>
-            <a href="https://www.linkedin.com/in/yogesh-dwivedi-4aa82235b" target="_blank"><i data-lucide="linkedin"></i></a>
+            <a href="https://www.linkedin.com/in/yogesh-dwivedi-4aa82235b" target="_blank"><i
+                    data-lucide="linkedin"></i></a>
             <a href="mailto:ydwivedi091@gmail.com"><i data-lucide="mail"></i></a>
         </div>
-        <p style="margin-bottom: 1rem;"><a href="/inbox" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem;">View Admin Inbox</a></p>
+        <p style="margin-bottom: 1rem;"><a href="/inbox" target="_blank"
+                style="color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.9rem;">View Admin
+                Inbox</a></p>
         <p>&copy; 2026 Yogesh Dwivedi. All Rights Reserved.</p>
     </footer>
 
@@ -315,4 +695,5 @@
         });
     </script>
 </body>
+
 </html>

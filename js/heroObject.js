@@ -1,144 +1,162 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export class HeroObject {
     constructor(scene) {
         this.scene = scene;
-        this.loader = new GLTFLoader();
-        this.mixer = null;
-        this.actions = {};
-        this.activeAction = null;
-        this.model = null;
-        this.glowLight = null;
+        this.model = new THREE.Group();
+        this.scene.add(this.model);
+        
+        // Colors from theme
+        this.primaryColor = 0x22d3ee; // Cyber Cyan
+        this.accentColor = 0xb829ea; // Synthwave Pink
         
         this.init();
     }
 
-    async init() {
-        // Neon Wireframe Floor
-        const gridGeo = new THREE.PlaneGeometry(100, 100, 50, 50);
+    init() {
+        // Neon Wireframe Floor Grid
+        const gridGeo = new THREE.PlaneGeometry(200, 200, 40, 40);
         const gridMat = new THREE.MeshBasicMaterial({
-            color: 0x0071e3,
+            color: this.primaryColor,
             wireframe: true,
             transparent: true,
-            opacity: 0.2
+            opacity: 0.15
         });
         this.grid = new THREE.Mesh(gridGeo, gridMat);
         this.grid.rotation.x = -Math.PI / 2;
-        this.grid.position.y = -3.5;
+        this.grid.position.y = -4;
         this.scene.add(this.grid);
 
-        // Official stable source from Three.js repository
-        const glbUrl = 'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/models/gltf/Xbot.glb';
-        
-        this.loader.load(glbUrl, (gltf) => {
-            this.model = gltf.scene;
-            this.model.scale.set(3, 3, 3);
-            this.model.position.set(0, -3.5, 0);
-
-            // Night Vision Glow Effect
-            this.model.traverse(n => {
-                if (n.isMesh) {
-                    n.castShadow = true;
-                    n.receiveShadow = true;
-                    // Add a subtle cyan edge glow to the material
-                    if (n.material) {
-                        n.material.emissive = new THREE.Color(0x22d3ee);
-                        n.material.emissiveIntensity = 0.5;
-                    }
-                }
-            });
-
-            this.scene.add(this.model);
-
-            // Add a glowing point light that follows the character
-            this.glowLight = new THREE.PointLight(0x22d3ee, 5, 10);
-            this.glowLight.position.set(0, 1, 0);
-            this.model.add(this.glowLight);
-
-            this.mixer = new THREE.AnimationMixer(this.model);
-            gltf.animations.forEach((clip) => {
-                this.actions[clip.name] = this.mixer.clipAction(clip);
-            });
-
-            // Start with Idle animation (Xbot names vary, usually index 0 is idle)
-            if (this.actions['idle']) {
-                this.setAnimation('idle');
-            } else if (gltf.animations.length > 0) {
-                this.setAnimation(gltf.animations[0].name);
-            }
-
-            console.log("Night Vision Character Activated.");
-        }, undefined, (error) => {
-            console.error('Error loading 3D Xbot:', error);
-            this.createProfessionalWorkstation();
-        });
-    }
-
-    createProfessionalWorkstation() {
-        // Fallback: A high-end digital workstation console
-        const group = new THREE.Group();
-        const mat = new THREE.MeshStandardMaterial({ 
-            color: 0x22d3ee, 
-            metalness: 0.9, 
+        // Core 1: Glowing Icosahedron (The "Brain")
+        const coreGeo = new THREE.IcosahedronGeometry(1.2, 0);
+        const coreMat = new THREE.MeshStandardMaterial({
+            color: this.primaryColor,
+            emissive: this.primaryColor,
+            emissiveIntensity: 0.8,
+            wireframe: false,
+            transparent: true,
+            opacity: 0.9,
             roughness: 0.1,
-            emissive: 0x22d3ee,
-            emissiveIntensity: 0.2
+            metalness: 0.8
+        });
+        this.core = new THREE.Mesh(coreGeo, coreMat);
+        this.model.add(this.core);
+
+        // Core 2: Wireframe Outer Shell
+        const shellGeo = new THREE.IcosahedronGeometry(1.8, 1);
+        const shellMat = new THREE.MeshBasicMaterial({
+            color: this.accentColor,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.4
+        });
+        this.shell = new THREE.Mesh(shellGeo, shellMat);
+        this.model.add(this.shell);
+
+        // Orbiting Rings
+        this.rings = [];
+        for (let i = 0; i < 3; i++) {
+            const ringGeo = new THREE.TorusGeometry(2.5 + (i * 0.8), 0.02, 16, 100);
+            const ringMat = new THREE.MeshBasicMaterial({
+                color: i % 2 === 0 ? this.primaryColor : this.accentColor,
+                transparent: true,
+                opacity: 0.6
+            });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            
+            // Random initial rotation
+            ring.rotation.x = Math.random() * Math.PI;
+            ring.rotation.y = Math.random() * Math.PI;
+            
+            this.rings.push({
+                mesh: ring,
+                speedX: (Math.random() - 0.5) * 0.02,
+                speedY: (Math.random() - 0.5) * 0.02
+            });
+            this.model.add(ring);
+        }
+
+        // Floating Data Particles around the core
+        const particleGeo = new THREE.BufferGeometry();
+        const particleCount = 200;
+        const posArray = new Float32Array(particleCount * 3);
+        
+        for(let i = 0; i < particleCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 8;
+        }
+        
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particleMat = new THREE.PointsMaterial({
+            size: 0.05,
+            color: this.primaryColor,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
         });
         
-        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 0), mat);
-        group.add(core);
+        this.coreParticles = new THREE.Points(particleGeo, particleMat);
+        this.model.add(this.coreParticles);
 
-        const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(2, 0.05, 16, 100),
-            new THREE.MeshStandardMaterial({ color: 0x0071e3, metalness: 1, emissive: 0x0071e3, emissiveIntensity: 0.5 })
-        );
-        ring.rotation.x = Math.PI / 2;
-        group.add(ring);
+        // Dynamic Lighting
+        this.glowLight = new THREE.PointLight(this.primaryColor, 4, 20);
+        this.model.add(this.glowLight);
 
-        this.model = group;
-        this.scene.add(this.model);
-    }
-
-    setAnimation(name) {
-        const nextAction = this.actions[name];
-        if (this.activeAction === nextAction) return;
-        if (this.activeAction) this.activeAction.fadeOut(0.4);
-        if (nextAction) nextAction.reset().fadeIn(0.4).play();
-        this.activeAction = nextAction;
+        // Initial Position
+        this.model.position.set(0, -1, 0);
     }
 
     update(time, scrollProgress) {
         if (!this.model) return;
 
+        // Animate grid moving towards viewer
         if (this.grid) {
-            // Scroll the grid to simulate forward movement
-            this.grid.position.z = (time * 2) % 2;
+            this.grid.position.z = (time * 2) % 5;
         }
 
-        if (this.mixer) this.mixer.update(0.016);
+        // Core pulsing and rotation
+        this.core.rotation.y = time * 0.5;
+        this.core.rotation.x = time * 0.2;
+        const scale = 1 + Math.sin(time * 3) * 0.05;
+        this.core.scale.set(scale, scale, scale);
 
-        // Character dynamic pathing based on scroll
-        if (scrollProgress < 0.05) {
-            this.model.position.y = -3.5 + Math.sin(time) * 0.1;
-            this.model.rotation.y = Math.sin(time * 0.5) * 0.3;
-        } else {
-            this.model.position.x = Math.sin(scrollProgress * 4) * 5;
-            this.model.position.z = -scrollProgress * 20;
-            this.model.rotation.y = scrollProgress * Math.PI * 2;
-        }
+        // Shell opposite rotation
+        this.shell.rotation.y = -time * 0.3;
+        this.shell.rotation.z = time * 0.1;
 
-        // Pulse the glow
+        // Animate Rings
+        this.rings.forEach(ringData => {
+            ringData.mesh.rotation.x += ringData.speedX;
+            ringData.mesh.rotation.y += ringData.speedY;
+        });
+
+        // Rotate particles slowly
+        this.coreParticles.rotation.y = time * 0.1;
+
+        // Pulse the light
         if (this.glowLight) {
-            this.glowLight.intensity = 5 + Math.sin(time * 2) * 2;
+            this.glowLight.intensity = 3 + Math.sin(time * 4) * 1.5;
+        }
+
+        // Scroll-based parallax and movement
+        if (scrollProgress < 0.1) {
+            // Idle floating
+            this.model.position.y = -1 + Math.sin(time) * 0.3;
+        } else {
+            // Move into the background as user scrolls
+            this.model.position.z = -scrollProgress * 25;
+            this.model.position.y = -1 + (scrollProgress * 15);
+            this.model.rotation.y = scrollProgress * Math.PI * 4;
         }
     }
 
     onMouseMove(x, y) {
-        if (this.model) {
-            gsap.to(this.model.rotation, {
+        if (this.model && window.gsap) {
+            // Smoothly rotate the entire construct towards mouse
+            window.gsap.to(this.model.rotation, {
+                x: y * 0.3,
                 y: x * 0.5,
-                duration: 1
+                duration: 2,
+                ease: 'power2.out'
             });
         }
     }
